@@ -139,19 +139,35 @@ one-time fix.
 ## Project Structure
 
 ```
-zero-trust/
-├── src/
-│   ├── project/
-│   │   └── styles/
-│   │       ├── globalStyles.js   # Reusable CSS-in-JS styling
-│   │       └── colors.js         # Centralised colour theming
-│   ├── authentication.js         # Cognito auth functions
-│   ├── login.js                  # Login + MFA interface
-│   └── app.js                    # Routing — GuestRoutes / ProtectedRoutes
-├── .env                          # Not committed — secrets only
-├── customHttp.yml                # AWS Amplify security headers
-└── package.json
+Zero-Trust-Project/
+├── .github/
+│   └── dependabot.yml                        # Weekly npm dependency updates
+├── Dissertation Executable Code/
+│   ├── public/
+│   ├── src/
+│   │   ├── project/
+│   │   │   └── styles/
+│   │   │       ├── globalStyles.js           # Reusable CSS-in-JS styling
+│   │   │       └── colors.js                 # Centralised colour theming
+│   │   ├── authentication.js                 # Cognito auth functions
+│   │   ├── login.js                          # Login + MFA interface
+│   │   └── app.js                            # Routing — GuestRoutes / ProtectedRoutes
+│   ├── package.json
+│   └── package-lock.json
+├── Dissertation Paper Upload - Lucas Malik.docx
+└── Dissertation PowerPoint Upload - Lucas Malik.pptx
 ```
+
+### Local Development
+
+```bash
+cd "Dissertation Executable Code"
+npm ci
+npm start        # Development server
+npm run build    # Production build
+```
+
+Weekly npm dependency alerts and updates for `Dissertation Executable Code/` are configured via `.github/dependabot.yml`.
 
 ---
 
