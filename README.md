@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react)](https://react.dev/)
 [![AWS Amplify](https://img.shields.io/badge/Hosting-AWS%20Amplify-FF9900?logo=amazonaws)](https://aws.amazon.com/amplify/)
 [![AWS Cognito](https://img.shields.io/badge/Auth-AWS%20Cognito-FF9900?logo=amazonaws)](https://aws.amazon.com/cognito/)
-[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](#)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 
 ---
 
@@ -145,13 +145,21 @@ Zero-Trust-Project/
 ├── Dissertation Executable Code/
 │   ├── public/
 │   ├── src/
-│   │   ├── project/
-│   │   │   └── styles/
-│   │   │       ├── globalStyles.js           # Reusable CSS-in-JS styling
-│   │   │       └── colors.js                 # Centralised colour theming
-│   │   ├── authentication.js                 # Cognito auth functions
-│   │   ├── login.js                          # Login + MFA interface
-│   │   └── app.js                            # Routing — GuestRoutes / ProtectedRoutes
+│   │   ├── index.js                          # React entry point
+│   │   └── project/
+│   │       ├── app.js                        # Routing — GuestRoutes / ProtectedRoutes
+│   │       ├── backend/
+│   │       │   └── authentication.js         # Cognito auth functions
+│   │       ├── screens/
+│   │       │   ├── credentialsLogin.js       # Username + password login
+│   │       │   ├── mfaLogin.js               # TOTP MFA verification
+│   │       │   ├── totpSetup.js              # TOTP authenticator setup
+│   │       │   └── menu.js                   # Authenticated menu / dashboard
+│   │       ├── styles/
+│   │       │   ├── globalStyles.js           # Reusable CSS-in-JS styling
+│   │       │   └── colors.js                 # Centralised colour theming
+│   │       └── utils/
+│   │           └── helperFunctions.js        # Shared helpers
 │   ├── package.json
 │   └── package-lock.json
 ├── Dissertation Paper Upload - Lucas Malik.docx
@@ -162,7 +170,7 @@ Zero-Trust-Project/
 
 ```bash
 cd "Dissertation Executable Code"
-npm ci
+npm install
 npm start        # Development server
 npm run build    # Production build
 ```
